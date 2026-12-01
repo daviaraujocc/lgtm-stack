@@ -172,3 +172,5 @@ clean-gcp:
 	done
 	gcloud iam service-accounts delete lgtm-monitoring@$(PROJECT_ID).iam.gserviceaccount.com || true
 	@echo "✅ GCP resources cleaned up"
+	
+##"http://Proxy-OTAP.Voorzieningen.uwv.nl:3128"                                                

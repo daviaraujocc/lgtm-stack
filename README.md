@@ -109,6 +109,13 @@ make install-local # For local testing, for using GCP cloud storage use make ins
 
 This will install the LGTM stack with the default configuration for local with the dependencies (promtail, dashboards, prometheus, MiniO). If you want to customize the installation, you can edit the `helm/values-lgtm.local.yaml` file.
 
+For Minikube with Podman when Quay MinIO images are unavailable, build and load the local compatibility image before installing:
+
+```bash
+podman build -t lgtm/minio-compat:2025.5.24 -f minio-compat/Dockerfile minio-compat
+minikube image load lgtm/minio-compat:2025.5.24
+```
+
 ### Option 2: Manual Installation
 
 ### Setup
@@ -135,6 +142,8 @@ helm install prometheus-operator --version 66.3.1 -n monitoring \
 For local testing scenarios. Uses local storage via MinIO.
 
 ```bash
+podman build -t lgtm/minio-compat:2025.5.24 -f minio-compat/Dockerfile minio-compat
+minikube image load lgtm/minio-compat:2025.5.24
 helm install lgtm --version 2.1.0 -n monitoring \
   grafana/lgtm-distributed -f helm/values-lgtm.local.yaml
 ```
